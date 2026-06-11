@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Dostępny sklep – ARIA APG</title>
+
+    <style>
+        body {
+            font-family: system-ui, Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -999px;
+        }
+        .skip-link:focus {
+            left: 10px;
+            top: 10px;
+            background: #000;
+            color: #fff;
+            padding: 8px;
+        }
+
+        .card {
+            background: #fff;
+            max-width: 420px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 6px 18px rgba(0,0,0,.15);
+        }
+
+        .price {
+            font-size: 1.8rem;
+            color: #0a7a0a;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .price:focus {
+            outline: 3px solid #005fcc;
+            outline-offset: 4px;
+        }
+
+        button {
+            padding: 10px 16px;
+            border-radius: 6px;
+            border: none;
+            background: #005fcc;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        button:focus {
+            outline: 3px solid black;
+        }
+
+        .details {
+            margin-top: 10px;
+        }
+
+        .dialog-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.6);
+        }
+
+        .dialog {
+            background: white;
+            max-width: 300px;
+            margin: 120px auto;
+            padding: 20px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<a href="#main" class="skip-link">Przejdź do treści głównej</a>
+
+<header>
+    <h1>Sklep ogrodowy</h1>
+</header>
+
+<main id="main">
+    <article class="card" aria-labelledby="product-title">
+        <h2 id="product-title">Ławka ogrodowa drewniana</h2>
+
+        <p tabindex="0" aria-label="Cena produktu: 499 zł" class="price">
+            499 zł
+        </p>
+
+        <p>
+            Solidna ławka z drewna sosnowego, idealna do ogrodu.
+        </p>
+
+        <button
+                id="detailsBtn"
+                aria-expanded="false"
+                aria-controls="details">
+            Pokaż szczegóły
+        </button>
+
+        <div id="details" class="details" hidden>
+            <ul>
+                <li>Materiał: drewno</li>
+                <li>Długość: 150 cm</li>
+                <li>Waga: 18 kg</li>
+            </ul>
+        </div>
+
+        <button id="addToCart">
+            Dodaj do koszyka
+        </button>
+    </article>
+</main>
+
+<div class="dialog-backdrop" id="dialogBackdrop">
+    <div
+            class="dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="dialogTitle">
+
+        <h2 id="dialogTitle">Dodano do koszyka</h2>
+        <p>Produkt został dodany.</p>
+        <button id="closeDialog">Zamknij</button>
+    </div>
+</div>
+
+<script>
+    const detailsBtn = document.getElementById("detailsBtn");
+    const details = document.getElementById("details");
+
+    detailsBtn.addEventListener("click", () => {
+        const expanded = detailsBtn.getAttribute("aria-expanded") === "true";
+        detailsBtn.setAttribute("aria-expanded", String(!expanded));
+        details.hidden = expanded;
+    });
+
+    const addBtn = document.getElementById("addToCart");
+    const backdrop = document.getElementById("dialogBackdrop");
+    const closeBtn = document.getElementById("closeDialog");
+
+    addBtn.addEventListener("click", () => {
+        backdrop.style.display = "block";
+        closeBtn.focus();
+    });
+
+    closeBtn.addEventListener("click", () => {
+        backdrop.style.display = "none";
+        addBtn.focus();
+    });
+</script>
+
+</body>
+</html>
